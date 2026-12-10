@@ -1,0 +1,10 @@
+{
+  "name": "fit-stats-viewer",
+  "short_name": "fit-stats-viewer",
+  "description": "Personal fitness platform -- view your stats and progress over time.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#5B49D6"
+}
