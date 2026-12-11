@@ -1,14 +1,19 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { AuthProvider } from './auth/AuthProvider'
-
+import { Providers } from './app/providers'
 import './index.css'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <AuthProvider>
-      <h1>Fit Stats Viewer</h1>
-      <p>Welcome to the Fit Stats Viewer! This is a placeholder for the main application content.</p>
-    </AuthProvider>
-  </StrictMode>,
-)
+// Mocks stay on until the real backend exists; set VITE_USE_MOCKS=false to call it instead.
+async function enableMocking() {
+  if (import.meta.env.VITE_USE_MOCKS === 'false') return
+  const { worker } = await import('./mocks/browser')
+  await worker.start({ onUnhandledFrame: 'bypass' })
+}
+
+enableMocking().then(() => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <Providers />
+    </StrictMode>,
+  )
+})
