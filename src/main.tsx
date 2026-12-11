@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Providers } from './app/providers'
+import { Providers } from '@/app/providers'
 import './index.css'
 
 // Mocks stay on until the real backend exists; set VITE_USE_MOCKS=false to call it instead.

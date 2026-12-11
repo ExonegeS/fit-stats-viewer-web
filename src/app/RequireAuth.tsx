@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useSelector } from 'react-redux'
 import { Navigate, useLocation } from 'react-router'
-import { selectIsAuthenticated } from '../shared/session'
+import { selectIsAuthenticated } from '@/shared/session'
 
 export function RequireAuth({ children }: { children: ReactNode }) {
   const isAuthenticated = useSelector(selectIsAuthenticated)

@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery, type BaseQueryFn, type FetchArgs, type FetchBaseQueryError } from '@reduxjs/toolkit/query/react'
-import { loggedOut, type SessionRootState } from '../session'
+import { loggedOut, type SessionRootState } from '@/shared/session'
 
 const rawBaseQuery = fetchBaseQuery({
   baseUrl: '/api',

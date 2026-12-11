@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 
 interface LoginFormProps {
   onSubmit: (email: string, password: string) => void
@@ -11,7 +11,7 @@ export function LoginForm({ onSubmit, isLoading, error }: LoginFormProps) {
   const [email, setEmail] = useState('demo@fit.local')
   const [password, setPassword] = useState('')
 
-  function handleSubmit(e: FormEvent) {
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     onSubmit(email, password)
   }

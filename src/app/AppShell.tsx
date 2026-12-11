@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux'
 import { NavLink, Outlet } from 'react-router'
-import { selectUser } from '../shared/session'
-import { LogoutButton } from '../features/auth'
+import { selectUser } from '@/shared/session'
+import { LogoutButton } from '@/features/auth'
 
 const links = [
   { to: '/dashboard', label: 'Dashboard' },

@@ -1,5 +1,5 @@
-import { baseApi } from '../../shared/api/baseApi'
-import type { User } from '../../shared/session'
+import { baseApi } from '@/shared/api'
+import type { User } from '@/shared/session'
 import type { LoginRequest, LoginResponse } from './types'
 
 export const authApi = baseApi.injectEndpoints({

@@ -1,4 +1,4 @@
-import type { User } from '../../shared/session'
+import type { User } from '@/shared/session'
 
 export interface LoginRequest {
   email: string

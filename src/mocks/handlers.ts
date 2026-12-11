@@ -1,6 +1,6 @@
 import { delay, http, HttpResponse } from 'msw'
-import type { LoginRequest, LoginResponse } from '../features/auth'
-import type { User } from '../shared/session'
+import type { LoginRequest, LoginResponse } from '@/features/auth'
+import type { User } from '@/shared/session'
 
 const demoUser: User = { id: 'u1', name: 'Demo User', email: 'demo@fit.local' }
 const TOKEN = 'mock-token'

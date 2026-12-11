@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux'
-import { Navigate, useLocation, useNavigate } from 'react-router'
-import { loggedIn, selectIsAuthenticated } from '../../../shared/session'
+import { Navigate, useLocation } from 'react-router'
+import { loggedIn, selectIsAuthenticated } from '@/shared/session'
 import { useLoginMutation } from '../api'
 import { LoginForm } from '../components/LoginForm'
 
@@ -8,18 +8,17 @@ import { LoginForm } from '../components/LoginForm'
 export function LoginContainer() {
   const [login, { isLoading, error }] = useLoginMutation()
   const dispatch = useDispatch()
-  const navigate = useNavigate()
   const location = useLocation()
   const isAuthenticated = useSelector(selectIsAuthenticated)
   const from = (location.state as { from?: string } | null)?.from ?? '/'
 
+  // Covers both an already logged-in visitor and the re-render right after loggedIn.
   if (isAuthenticated) return <Navigate to={from} replace />
 
   async function handleSubmit(email: string, password: string) {
     try {
       const res = await login({ email, password }).unwrap()
       dispatch(loggedIn(res))
-      navigate(from, { replace: true })
     } catch {
       // the error is shown from the mutation's `error` state
     }

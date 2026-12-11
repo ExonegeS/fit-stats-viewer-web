@@ -1,10 +1,10 @@
 import { createBrowserRouter, Navigate } from 'react-router'
 import { RequireAuth } from './RequireAuth'
 import { AppShell } from './AppShell'
-import { LoginPage } from '../features/auth'
-import { DashboardPage } from '../features/dashboard'
-import { WorkoutsPage } from '../features/workouts'
-import { SettingsPage } from '../features/settings'
+import { LoginPage } from '@/features/auth'
+import { DashboardPage } from '@/features/dashboard'
+import { WorkoutsPage } from '@/features/workouts'
+import { SettingsPage } from '@/features/settings'
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
