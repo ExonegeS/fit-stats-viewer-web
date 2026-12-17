@@ -1,10 +1,13 @@
+import Box from '@mui/material/Box'
 import { useDispatch, useSelector } from 'react-redux'
 import { Navigate, useLocation } from 'react-router'
 import { loggedIn, selectIsAuthenticated } from '@/shared/session'
 import { useLoginMutation } from '../api'
 import { LoginForm } from '../components/LoginForm'
 
-// Container: owns the logic (API call, session update, redirect) and passes plain props to the presenter.
+const mocksEnabled = import.meta.env.VITE_USE_MOCKS !== 'false'
+const demoEmails = ['admin@fit.local', 'coach@fit.local', 'athlete@fit.local']
+
 export function LoginContainer() {
   const [login, { isLoading, error }] = useLoginMutation()
   const dispatch = useDispatch()
@@ -12,19 +15,20 @@ export function LoginContainer() {
   const isAuthenticated = useSelector(selectIsAuthenticated)
   const from = (location.state as { from?: string } | null)?.from ?? '/'
 
-  // Covers both an already logged-in visitor and the re-render right after loggedIn.
   if (isAuthenticated) return <Navigate to={from} replace />
 
   async function handleSubmit(email: string, password: string) {
     try {
       const res = await login({ email, password }).unwrap()
       dispatch(loggedIn(res))
-    } catch {
-      // the error is shown from the mutation's `error` state
-    }
+    } catch {}
   }
 
   const message = error ? ('status' in error && error.status === 401 ? 'Invalid email or password' : 'Sign-in failed, try again') : null
 
-  return <LoginForm onSubmit={handleSubmit} isLoading={isLoading} error={message} />
+  return (
+    <Box sx={{ minHeight: '100svh', display: 'grid', placeItems: 'center', p: 2, bgcolor: 'background.default' }}>
+      <LoginForm onSubmit={handleSubmit} isLoading={isLoading} error={message} demoEmails={mocksEnabled ? demoEmails : []} />
+    </Box>
+  )
 }

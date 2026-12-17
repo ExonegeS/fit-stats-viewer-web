@@ -1,4 +1,4 @@
-export type { User } from './types'
+export type { Role, Permission, User, Organization, Membership, Me, AuthResponse } from './types'
 export type { SessionState, SessionRootState } from './sessionSlice'
 export {
   sessionSlice,
@@ -6,7 +6,10 @@ export {
   loggedOut,
   userUpdated,
   selectToken,
+  selectMe,
   selectUser,
+  selectOrg,
+  selectRole,
   selectIsAuthenticated,
 } from './sessionSlice'
 export { saveSession } from './storage'

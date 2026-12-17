@@ -1,8 +1,8 @@
 import { configureStore, createListenerMiddleware, isAnyOf } from '@reduxjs/toolkit'
 import { baseApi } from '@/shared/api'
+import { notificationsSlice } from '@/features/notifications'
 import { sessionSlice, loggedIn, loggedOut, userUpdated, saveSession } from '@/shared/session'
 
-// Side effects live in listeners, so reducers stay pure and predictable.
 const listener = createListenerMiddleware()
 const startAppListening = listener.startListening.withTypes<RootState, AppDispatch>()
 
@@ -21,6 +21,7 @@ startAppListening({
 export const store = configureStore({
   reducer: {
     [sessionSlice.reducerPath]: sessionSlice.reducer,
+    [notificationsSlice.reducerPath]: notificationsSlice.reducer,
     [baseApi.reducerPath]: baseApi.reducer,
   },
   middleware: (getDefault) => getDefault().prepend(listener.middleware).concat(baseApi.middleware),
